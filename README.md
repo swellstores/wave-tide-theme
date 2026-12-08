@@ -9,7 +9,7 @@ any store and is a clean starting point for developers building their own Wave
 themes.
 
 - Listing copy (Swell App Store and the swell.is Theme Store): [`DESCRIPTION.md`](DESCRIPTION.md)
-- The installable theme app: [`app/`](app)
+- The installable theme app: built into `app/` with `npm install` and `swell theme build`
 
 ## What's inside
 
@@ -68,7 +68,7 @@ variant picker, search suggestions and menus.
 ## Repository layout
 
 ```
-app/        the complete theme app as Swell installs it (swell.json, assets/, theme/)
+app/        the complete theme app as Swell installs it, built by `swell theme build` (not in git)
 theme/      Tide's own sections, blocks, templates and settings
 assets/     preview images
 swell.json  the theme app's manifest (type "theme", storefront app "wave")
@@ -76,8 +76,9 @@ swell.json  the theme app's manifest (type "theme", storefront app "wave")
 
 `app/` is assembled from Tide's own files here plus Swell's shared theme core,
 which provides the sections every Wave theme has (header, footer, cart,
-account, search and the rest). Change Tide's own files, then rebuild `app/`;
-don't edit `app/` by hand.
+account, search and the rest). Change Tide's own files, then run `npm install` and
+`swell theme build`; `app/` isn't kept in git, and Swell builds it again for
+every release from the core version in `package.json`. Don't edit `app/` by hand.
 
 ## Installing
 
