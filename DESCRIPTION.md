@@ -19,3 +19,5 @@ Tide is a complete storefront for any kind of shop, ready the moment you install
 **Light for shoppers.** Tide's sections send no JavaScript of their own: filters, sort, add to cart and sign-in are plain links and forms that work before any script loads.
 
 **Good to know.** Tide reads your products, categories, menus, contact details and policies from Swell, so set those up in your dashboard first. Swell has no contact form, so the Contact page shows your email, phone, address and opening hours instead. Star ratings appear only with a reviews app installed. Tide is built for the Wave editor and needs it installed.
+
+**Free and open source.** Tide costs nothing to install, customize or publish, and [its source is on GitHub](https://github.com/swellstores/wave-tide-theme) under the MIT license.
