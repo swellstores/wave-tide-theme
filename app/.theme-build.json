@@ -1,7 +1,7 @@
 {
   "note": "Written by wave/dev/build-theme.mjs. Do not edit files here: edit the core or the theme folder, then build.",
-  "core": "../wave-video/theme-core",
-  "theme": "../theme-tide",
+  "core": "../../wave/theme-core",
+  "theme": "../../tide-theme",
   "files": {
     ".gitignore": "3f4f172d3ad42d8c5678ad58211562d0d95ee9e897f579e139076d4ba7548b71",
     ".swellrc": "05c9c155ab9e90baf92b933b4b166892008a79424a86f8b198b23f0fe72641e9",
@@ -41,7 +41,7 @@
     "theme/config/language.json": "c9ec73d1b5d10c6c9edf728af7e924f5ece3ac5f9ecc3dd6ffb00ce41605da7c",
     "theme/config/settings.json": "fd0f158508ce728dbc10253bbfb83cb1aca2a4a2c10928e3347596ee8f20dc14",
     "theme/config/settings_content.json": "3254380b5eca399d8dd8567be2f742233f9976b20ef6c799da8a4778eca64664",
-    "theme/config/version.json": "35aed77ba7bd7b95090ac3472dd8937dc12f67eabdd8f258a3536e8d6a48d246",
+    "theme/config/version.json": "a64af60cb9b1de1c94aba7cf437d1e03fc84699950555403db0c1e70d422df2a",
     "theme/groups/footer.json": "a9e2145a6540233e78c5b725aec45f74070dcf6b250948c59166c9f79a4cb07d",
     "theme/groups/header.json": "3f4f233980eff9fdddc7dd16e676c7df56a793c3fd8e39e29ea59d4ae5aab67a",
     "theme/sections/account_view.tsx": "6b4b2fbce9f951d784efc58e45d5ebf03128f4fb50f585d4e3f4b408ec6d6e68",
