@@ -7,7 +7,7 @@ export const schema = {
     { id: 'eyebrow', type: 'text', label: 'Eyebrow' },
     { id: 'heading', type: 'text', label: 'Heading' },
     { id: 'rating_label', type: 'text', label: 'Rating summary' },
-    { id: 'anchor', type: 'text', label: 'Anchor id (for links to #id)' },
+    { id: 'anchor', type: 'text', label: 'Anchor id', help: 'Used for links to #id.' },
     { id: 'background_colour', type: 'color', label: 'Background color' },
     { id: 'text_colour', type: 'color', label: 'Text color' },
     { id: 'accent_colour', type: 'color', label: 'Accent color' },

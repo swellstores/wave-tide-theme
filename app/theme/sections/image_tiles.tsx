@@ -8,8 +8,8 @@ export const schema = {
     { id: 'eyebrow', type: 'text', label: 'Eyebrow' },
     { id: 'heading', type: 'text', label: 'Heading' },
     { id: 'layout', type: 'select', label: 'Layout', options: ['grid', 'mosaic', 'collage'], default: 'grid' },
-    { id: 'columns', type: 'select', label: 'Columns (grid)', options: ['3', '2', '4'], default: '3' },
-    { id: 'ratio', type: 'select', label: 'Tile shape (grid)', options: ['portrait', 'square', 'landscape'], default: 'portrait' },
+    { id: 'columns', type: 'select', label: 'Columns', help: 'For the grid layout.', options: ['3', '2', '4'], default: '3' },
+    { id: 'ratio', type: 'select', label: 'Tile shape', help: 'For the grid layout.', options: ['portrait', 'square', 'landscape'], default: 'portrait' },
     { id: 'text', type: 'select', label: 'Words', options: ['below', 'over'], default: 'below' },
     {
       id: 'tiles', type: 'list', label: 'Tiles', max: 4,
