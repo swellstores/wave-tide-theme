@@ -37,6 +37,11 @@
           "props": {}
         },
         {
+          "id": "volume_prices",
+          "type": "volume_prices",
+          "props": {}
+        },
+        {
           "id": "product_quantity",
           "type": "product_quantity",
           "props": {}

@@ -13,3 +13,5 @@ Whole category descriptions, more links in the header, and returns from the orde
 - **Image tiles.** A collage no longer leaves a gap on phones and tablets.
 - **Slideshows, videos and text.** A slideshow with the Banner height grows on a phone, so its words and buttons are never cut off. Line breaks you type in an intro, an FAQ answer, the footer or the newsletter show on your store. Upright videos sit side by side in one row.
 - **Orders and subscriptions.** An order shows what gift cards and account credit paid and what was refunded, and a free trial shows in the cart and on orders.
+- **Volume prices.** A product's page shows its volume prices, a row for each quantity. Products without them show nothing.
+- **Subscriptions.** A customer can skip the next order, keep a subscription they canceled while it still runs, and open Swell's customer portal when a payment is past due or waits for them. Skipping needs both Allow skipping the next delivery and Allow pausing indefinitely in your store's subscription settings.
