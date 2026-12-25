@@ -45,7 +45,7 @@ export default function ImageTiles({ eyebrow, heading, layout = 'grid', columns 
   const over = text === 'over';
   const tile = (x: Tile, i: number, shape: { aspectRatio?: string; height?: string }, sizes: string) => {
     const words = x.title || x.text || x.link_label ? (
-      <div style={{ position: over ? 'absolute' : undefined, left: over ? 0 : undefined, right: over ? 0 : undefined, bottom: over ? 0 : undefined, padding: over ? 'var(--uk-space-5)' : 'var(--uk-space-4) 0 0', color: over ? '#ffffff' : undefined, textAlign: 'left' }}>
+      <div style={{ position: over ? 'absolute' : undefined, insetInline: over ? 0 : undefined, bottom: over ? 0 : undefined, padding: over ? 'var(--uk-space-5)' : 'var(--uk-space-4) 0 0', color: over ? '#ffffff' : undefined, textAlign: 'start' }}>
         {x.title ? <h3 style={{ margin: 0, fontFamily: 'var(--uk-font-heading)', fontSize: 'var(--uk-heading-sm)', lineHeight: 1.2, color: over ? '#ffffff' : 'var(--uk-color-heading)' }}>{x.title}</h3> : null}
         {x.text ? <p style={{ margin: '6px 0 0', fontSize: 'var(--uk-text-sm)', color: over ? 'rgba(255, 255, 255, 0.88)' : 'var(--uk-color-text-muted)' }}>{x.text}</p> : null}
         {x.link_label && x.href ? <p style={{ margin: 'var(--uk-space-3) 0 0' }}><span className="uk-link" style={{ color: over ? '#ffffff' : undefined }}>{x.link_label}</span></p> : null}
@@ -79,7 +79,7 @@ export default function ImageTiles({ eyebrow, heading, layout = 'grid', columns 
         {tile(first, 0, { aspectRatio: '4 / 5' }, '(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 72px), 528px')}
         <div style={{ display: 'grid', gap: 'var(--uk-space-7)', paddingTop: 'var(--uk-space-9)' }}>
           {rest.slice(0, 3).map((x, i) => (
-            <div key={i} style={{ width: i % 2 ? '72%' : '88%', marginLeft: i % 2 ? 'auto' : undefined }}>{tile(x, i + 1, { aspectRatio: i % 2 ? '1 / 1' : '4 / 3' }, '(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) calc(44vw - 63px), 465px')}</div>
+            <div key={i} style={{ width: i % 2 ? '72%' : '88%', marginInlineStart: i % 2 ? 'auto' : undefined }}>{tile(x, i + 1, { aspectRatio: i % 2 ? '1 / 1' : '4 / 3' }, '(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) calc(44vw - 63px), 465px')}</div>
           ))}
         </div>
       </div>

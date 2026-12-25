@@ -28,6 +28,9 @@ export const schema = {
   ],
 } as const;
 
+// Set at the end, the text under the title ends where the title does: its box is narrower than the column.
+export const styles = '& .hero-end > .uk-text { margin-inline-start: auto; }';
+
 const PALETTES: Record<string, string[]> = {
   ridge: ['#dfe6df', '#f0c987', '#a9bdb0', '#5f8a72', '#2f5d46'],
   dusk: ['#ecdccf', '#e8a36f', '#c3a99a', '#8a6f63', '#4a3a35'],
@@ -226,7 +229,7 @@ export default function Hero(p: Props) {
     <Heading level={1} size={compact ? 'xl' : 'display'}>{title}</Heading>
   );
   const copy = (
-    <div style={{ textAlign: split ? (right ? 'right' : 'left') : undefined }}>
+    <div className={right ? 'hero-end' : undefined} style={{ textAlign: split ? (right ? 'end' : 'start') : undefined }}>
       {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
       {heading}
       {subtitle ? <Text size="lg" tone="muted">{subtitle}</Text> : null}
@@ -253,7 +256,7 @@ export default function Hero(p: Props) {
               {right ? copy : art}
             </div>
           ) : (
-            <div style={{ maxWidth: 720, marginLeft: right ? 'auto' : undefined }}>{copy}</div>
+            <div style={{ maxWidth: 720, marginInlineStart: right ? 'auto' : undefined }}>{copy}</div>
           )}
         </Container>
       ) : (
@@ -278,15 +281,15 @@ function WideHero(p: Props) {
       {image ? <Image src={image.url} alt={image.alt ?? ''} width={2400} height={1350} priority sizes={layout === 'bleed' ? '(max-width: 900px) 100vw, 50vw' : '100vw'} /> : scene}
     </div>
   );
-  const textAlign = align === 'center' ? 'center' : align === 'right' ? 'right' : 'left';
+  const textAlign = align === 'center' ? 'center' : align === 'right' ? 'end' : 'start';
   const buttons = cta_label || secondary_label ? (
-    <div className="uk-cluster" style={{ marginTop: 'var(--uk-space-6)', justifyContent: textAlign === 'center' ? 'center' : textAlign === 'right' ? 'flex-end' : 'flex-start' }}>
+    <div className="uk-cluster" style={{ marginTop: 'var(--uk-space-6)', justifyContent: textAlign === 'center' ? 'center' : textAlign === 'end' ? 'flex-end' : 'flex-start' }}>
       {cta_label ? <Button href={cta_href}>{cta_label}</Button> : null}
       {secondary_label ? <Button href={secondary_href} variant="secondary">{secondary_label}</Button> : null}
     </div>
   ) : null;
   const copy = (
-    <div style={{ textAlign, maxWidth: width === 'wide' ? 820 : 620, marginLeft: textAlign === 'left' ? undefined : 'auto', marginRight: textAlign === 'right' ? undefined : 'auto' }}>
+    <div className={textAlign === 'end' ? 'hero-end' : undefined} style={{ textAlign, maxWidth: width === 'wide' ? 820 : 620, marginInlineStart: textAlign === 'start' ? undefined : 'auto', marginInlineEnd: textAlign === 'end' ? undefined : 'auto' }}>
       {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
       {title ? (title_size === 'large'
         ? <h1 className="uk-title" style={{ fontFamily: 'var(--uk-font-heading)', color: 'var(--uk-color-heading)', fontSize: 'clamp(2.75rem, 6.5vw, 5.5rem)', lineHeight: 1.02, letterSpacing: '-0.02em', margin: '0 0 var(--uk-space-5)' }}>{title}</h1>
@@ -308,7 +311,7 @@ function WideHero(p: Props) {
     // the words line up with the page's container: the half's own width less half the container, at least the gutter
     const edge = 'max(var(--uk-gutter), calc(100% - var(--uk-container-wide) / 2 + var(--uk-gutter)))';
     const words = (
-      <div style={{ display: 'grid', alignContent: 'center', padding: 'var(--uk-section-md) 0', paddingLeft: imageLeft ? 'var(--uk-space-8)' : edge, paddingRight: imageLeft ? edge : 'var(--uk-space-8)' }}>{copy}</div>
+      <div style={{ display: 'grid', alignContent: 'center', padding: 'var(--uk-section-md) 0', paddingInlineStart: imageLeft ? 'var(--uk-space-8)' : edge, paddingInlineEnd: imageLeft ? edge : 'var(--uk-space-8)' }}>{copy}</div>
     );
     const picture = <div style={{ position: 'relative', minHeight: 'clamp(300px, 70vw, 560px)' }}>{media}</div>;
     return (

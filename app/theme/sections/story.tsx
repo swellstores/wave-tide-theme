@@ -177,7 +177,7 @@ export default function Story({ eyebrow, heading, body, quote, quote_author, lin
         <p key={i} style={{ margin: '14px 0 0', fontSize: 'var(--uk-text-md)', color: 'var(--uk-color-text-muted)' }}>{t}</p>
       ))}
       {quote ? (
-        <figure style={{ margin: 'var(--uk-space-6) 0 0', paddingLeft: 'var(--uk-space-5)', borderLeft: '3px solid var(--uk-color-accent)' }}>
+        <figure style={{ margin: 'var(--uk-space-6) 0 0', paddingInlineStart: 'var(--uk-space-5)', borderInlineStart: '3px solid var(--uk-color-accent)' }}>
           <blockquote style={{ margin: 0, fontFamily: 'var(--uk-font-heading)', fontSize: 'var(--uk-text-xl)', lineHeight: 1.35, color: 'var(--uk-color-heading)' }}>“{quote}”</blockquote>
           {quote_author ? <figcaption style={{ marginTop: 'var(--uk-space-2)', fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)' }}>{quote_author}</figcaption> : null}
         </figure>
