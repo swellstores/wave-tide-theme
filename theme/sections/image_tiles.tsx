@@ -34,6 +34,13 @@ type Props = {
   background_colour?: string; text_colour?: string; accent_colour?: string;
 };
 
+// The collage's second column starts lower than the first, except stacked on phones and tablets.
+export const styles = `
+& .it-collage, & .it-offset { gap: var(--uk-space-7); }
+& .it-offset { display: grid; padding-top: var(--uk-space-9); }
+@media (max-width: 900px) { & .it-offset { padding-top: 0; } }
+`;
+
 const RATIOS: Record<string, string> = { portrait: '4 / 5', square: '1 / 1', landscape: '4 / 3' };
 
 // Up to four of the merchant's images, each with its title, text and link: a grid, a mosaic (one large tile beside two
@@ -75,9 +82,9 @@ export default function ImageTiles({ eyebrow, heading, layout = 'grid', columns 
   } else if (layout === 'collage' && shown.length > 1) {
     const [first, ...rest] = shown;
     body = (
-      <div className="uk-split" style={{ gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 'var(--uk-space-7)', alignItems: 'start' }}>
+      <div className="uk-split it-collage" style={{ gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', alignItems: 'start' }}>
         {tile(first, 0, { aspectRatio: '4 / 5' }, '(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 72px), 528px')}
-        <div style={{ display: 'grid', gap: 'var(--uk-space-7)', paddingTop: 'var(--uk-space-9)' }}>
+        <div className="it-offset">
           {rest.slice(0, 3).map((x, i) => (
             <div key={i} style={{ width: i % 2 ? '72%' : '88%', marginInlineStart: i % 2 ? 'auto' : undefined }}>{tile(x, i + 1, { aspectRatio: i % 2 ? '1 / 1' : '4 / 3' }, '(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) calc(44vw - 63px), 465px')}</div>
           ))}

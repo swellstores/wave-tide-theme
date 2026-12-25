@@ -12,7 +12,7 @@ export const schema = {
     { id: 'link_label', type: 'text', label: 'Link label' },
     { id: 'link_href', type: 'url', label: 'Link' },
     { id: 'image', type: 'image', label: 'Image' },
-    { id: 'artwork', type: 'select', label: 'Artwork', help: 'Shown when there is no image.', options: ['lake', 'ridge', 'dusk', 'topo', 'none'], default: 'lake' },
+    { id: 'artwork', type: 'select', label: 'Artwork', help: 'Shown when there is no image. Art without an image in the Theme tab must be Each section’s landscape.', options: ['lake', 'ridge', 'dusk', 'topo', 'none'], default: 'lake' },
     { id: 'layout', type: 'select', label: 'Image side', options: ['left', 'right'], default: 'left' },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'sand'], default: 'page' },
     { id: 'background_colour', type: 'color', label: 'Background color' },
@@ -177,7 +177,7 @@ export default function Story({ eyebrow, heading, body, quote, quote_author, lin
         <p key={i} style={{ margin: '14px 0 0', fontSize: 'var(--uk-text-md)', color: 'var(--uk-color-text-muted)' }}>{t}</p>
       ))}
       {quote ? (
-        <figure style={{ margin: 'var(--uk-space-6) 0 0', paddingInlineStart: 'var(--uk-space-5)', borderInlineStart: '3px solid var(--uk-color-accent)' }}>
+        <figure style={{ margin: 'var(--uk-space-6) 0 0', paddingInlineStart: art ? 'var(--uk-space-5)' : undefined, borderInlineStart: art ? '3px solid var(--uk-color-accent)' : undefined }}>
           <blockquote style={{ margin: 0, fontFamily: 'var(--uk-font-heading)', fontSize: 'var(--uk-text-xl)', lineHeight: 1.35, color: 'var(--uk-color-heading)' }}>“{quote}”</blockquote>
           {quote_author ? <figcaption style={{ marginTop: 'var(--uk-space-2)', fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)' }}>{quote_author}</figcaption> : null}
         </figure>

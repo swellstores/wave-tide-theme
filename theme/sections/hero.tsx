@@ -14,13 +14,13 @@ export const schema = {
     { id: 'secondary_label', type: 'text', label: 'Second button label' },
     { id: 'secondary_href', type: 'url', label: 'Second button link' },
     { id: 'image', type: 'image', label: 'Image' },
-    { id: 'artwork', type: 'select', label: 'Artwork', help: 'Shown when there is no image.', options: ['ridge', 'natural', 'dusk', 'lake', 'horizon', 'topo', 'none'], default: 'ridge' },
-    { id: 'palette', type: 'select', label: 'Artwork colors', options: ['ridge', 'dusk', 'lake'], default: 'ridge' },
+    { id: 'artwork', type: 'select', label: 'Artwork', help: 'Shown when there is no image. Art without an image in the Theme tab must be Each section’s landscape.', options: ['ridge', 'natural', 'dusk', 'lake', 'horizon', 'topo', 'none'], default: 'ridge' },
+    { id: 'palette', type: 'select', label: 'Artwork colors', help: 'For the horizon and topo artworks.', options: ['ridge', 'dusk', 'lake'], default: 'ridge' },
     { id: 'align', type: 'select', label: 'Layout', options: ['left', 'center', 'right'], default: 'center' },
     { id: 'layout', type: 'select', label: 'Image layout', options: ['boxed', 'overlay', 'bleed', 'image'], default: 'boxed' },
     { id: 'height', type: 'select', label: 'Height', help: 'For the overlay, bleed and image layouts.', options: ['medium', 'tall', 'screen'], default: 'medium' },
     { id: 'scrim', type: 'select', label: 'Shade over the image', help: 'For the overlay layout.', options: ['medium', 'light', 'strong', 'none'], default: 'medium' },
-    { id: 'size', type: 'select', label: 'Size', options: ['regular', 'compact'], default: 'regular' },
+    { id: 'size', type: 'select', label: 'Size', help: 'For the boxed layout.', options: ['regular', 'compact'], default: 'regular' },
     { id: 'width', type: 'select', label: 'Text width', options: ['narrow', 'wide'], default: 'narrow' },
     { id: 'background_colour', type: 'color', label: 'Background color' },
     { id: 'text_colour', type: 'color', label: 'Text color' },
@@ -29,7 +29,14 @@ export const schema = {
 } as const;
 
 // Set at the end, the text under the title ends where the title does: its box is narrower than the column.
-export const styles = '& .hero-end > .uk-text { margin-inline-start: auto; }';
+// Beside a bleed image the words line up with the page's container: the half's own width less half the container, at least
+// the gutter. Stacked (900px and under), they take the page's margins.
+export const styles = `
+& .hero-end > .uk-text { margin-inline-start: auto; }
+& .hero-words { --hero-edge: max(var(--uk-gutter), calc(100% - var(--uk-container-wide) / 2 + var(--uk-gutter))); display: grid; align-content: center; padding-block: var(--uk-section-md); padding-inline: var(--hero-edge) var(--uk-space-8); }
+& .hero-words--end { padding-inline: var(--uk-space-8) var(--hero-edge); }
+@media (max-width: 900px) { & .hero-words { padding-inline: var(--uk-gutter); } }
+`;
 
 const PALETTES: Record<string, string[]> = {
   ridge: ['#dfe6df', '#f0c987', '#a9bdb0', '#5f8a72', '#2f5d46'],
@@ -308,10 +315,8 @@ function WideHero(p: Props) {
   }
   if (layout === 'bleed') {
     const imageLeft = align === 'right';
-    // the words line up with the page's container: the half's own width less half the container, at least the gutter
-    const edge = 'max(var(--uk-gutter), calc(100% - var(--uk-container-wide) / 2 + var(--uk-gutter)))';
     const words = (
-      <div style={{ display: 'grid', alignContent: 'center', padding: 'var(--uk-section-md) 0', paddingInlineStart: imageLeft ? 'var(--uk-space-8)' : edge, paddingInlineEnd: imageLeft ? edge : 'var(--uk-space-8)' }}>{copy}</div>
+      <div className={imageLeft ? 'hero-words hero-words--end' : 'hero-words'}>{copy}</div>
     );
     const picture = <div style={{ position: 'relative', minHeight: 'clamp(300px, 70vw, 560px)' }}>{media}</div>;
     return (
