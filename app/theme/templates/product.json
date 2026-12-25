@@ -37,8 +37,8 @@
           "props": {}
         },
         {
-          "id": "volume_prices",
-          "type": "volume_prices",
+          "id": "product_volume_prices",
+          "type": "product_volume_prices",
           "props": {}
         },
         {
